@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  ================================================================
+  TRAVEL ALTROVE — landing page
+  ================================================================
+  HOW TO EDIT (no coding needed):
+   1. Links + Etsy listings  → scroll to the "✏️ EDIT HERE" block near
+      the bottom of this file (inside <script>). Everything lives there.
+   2. Anything still marked PASTE_... is a placeholder. While it's a
+      placeholder, the page shows a dashed "PLACEHOLDER" tag next to it
+      so you can spot it. Replace the text and the tag disappears.
+   3. Photos → upload image files next to this index.html (e.g.
+      "kyoto.jpg") and put the filename in the listing's `image` field.
+   4. Text → search this file for the words you want to change.
+
+  BRAND
+   Altrove Blue  #2E56A8   (sampled from the logo)
+   Altrove Cream #E7E3DD   (sampled from the logo)
+   Logo is the exact artwork, traced to vector (inline <svg> below).
+  ================================================================
+-->
+<title>Travel Altrove · Real itineraries from real trips</title>
+<meta name="description" content="Day-by-day travel itineraries built from our own trips. Shop our itineraries on Etsy.">
+<meta name="theme-color" content="#2E56A8">
+<meta property="og:title" content="Travel Altrove · Real itineraries from real trips">
+<meta property="og:description" content="Day-by-day itineraries built from trips we actually took.">
+<meta property="og:type" content="website">
+<!-- ✏️ Optional: once deployed, add a share image: <meta property="og:image" content="https://YOUR-SITE-ADDRESS/share.jpg"> -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 368 368'%3E%3Crect width='368' height='368' rx='66' fill='%232E56A8'/%3E%3Cpath transform='translate%28127 40%29' fill='%23E7E3DD' d='M0 288C0 287 9 232 20 165C41 39 42 33 39 21C37 14 33 7 28 5C26 4 25 3 25 2C25 0 26 0 57 0C87 0 90 0 90 2C91 3 90 5 86 7C81 10 77 24 78 34C79 38 87 87 96 143L114 245L114 266L114 288L104 288L93 288L93 284C92 282 90 265 87 246L82 212L52 212L23 212L18 243C15 260 13 278 13 281L13 288L6 288C3 288 0 288 0 288ZM79 201C79 200 51 43 50 42C50 42 50 42 50 43C50 43 45 78 38 121C31 163 26 199 26 200C26 202 26 202 52 202C67 202 79 202 79 201Z'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --blue:#2E56A8;      /* logo background */
+    --cream:#E7E3DD;     /* logo lettering  */
+    --navy:#1D3A74;      /* darker blue for body text on cream */
+    --blue-soft:#D6DCE8; /* tint for fields/cards */
+    --paper:#F3F1EC;     /* lighter cream for alternating sections */
+    --serif:"Instrument Serif", "Didot", "Bodoni 72", Georgia, serif;
+    --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --r:14px;
+    --wrap:1080px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--navy);background:var(--cream)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 22px}
+  section{padding:72px 0}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+  h2{font-size:clamp(2.4rem,9vw,3.6rem);letter-spacing:-.01em}
+  h2 em{font-style:italic}
+  .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin:0 0 12px;opacity:.8}
+  .lede{font-size:1.08rem;max-width:34em;margin:16px 0 0}
+
+  /* Buttons — big tap targets for thumbs */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;padding:0 28px;border-radius:999px;
+       font:700 1rem/1 var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-cream{background:var(--cream);color:var(--blue)}
+  .btn-cream:hover{background:#fff}
+  .btn-blue{background:var(--blue);color:var(--cream)}
+  .btn-blue:hover{background:var(--navy)}
+  .btn-line{border-color:currentColor;background:transparent}
+  .btn-block{width:100%}
+  :focus-visible{outline:3px solid #F2C14E;outline-offset:3px}
+
+  /* Placeholder tag — shows automatically while a link is still PASTE_... */
+  .ph{display:inline-block;margin:6px 0;font:700 .68rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+      padding:6px 9px;border:1.5px dashed #D9822B;color:#B3611A;background:#FFF4E6;border-radius:6px;vertical-align:middle}
+
+  /* ---------- Top bar ---------- */
+  .top{position:sticky;top:0;z-index:10;background:var(--blue);color:var(--cream);border-bottom:1px solid rgba(231,227,221,.15)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .top .mark{width:96px;color:var(--cream);display:block}
+  .top nav{display:flex;gap:18px;align-items:center;font-size:.92rem;font-weight:500}
+  .top nav a{text-decoration:none;opacity:.9}
+  .top nav .hide-sm{display:none}
+  .top .btn{min-height:40px;padding:0 18px;font-size:.88rem}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--blue);color:var(--cream);text-align:center;padding:56px 0 76px}
+  .hero .logo{width:min(84vw,520px);margin:0 auto;color:var(--cream)}
+  .hero .tag{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,6.4vw,2.3rem);line-height:1.15;margin:34px auto 10px;max-width:16em}
+  .hero .sub{opacity:.85;max-width:28em;margin:0 auto 30px}
+  .hero .actions{display:flex;flex-direction:column;gap:12px;max-width:360px;margin:0 auto}
+  .hero .proof{margin-top:26px;font-size:.88rem;opacity:.8}
+
+  /* ---------- Itineraries ---------- */
+  .grid{display:grid;gap:22px;margin-top:36px;grid-template-columns:1fr}
+  .card{background:var(--paper);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;
+        box-shadow:0 1px 0 rgba(29,58,116,.08);transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(29,58,116,.35)}
+  .card .img{aspect-ratio:4/3;background:var(--blue-soft);position:relative;overflow:hidden}
+  .card .img img{width:100%;height:100%;object-fit:cover}
+  .card .img.empty{display:grid;place-items:center;text-align:center;
+        background:repeating-linear-gradient(135deg,var(--blue-soft) 0 14px,#CDD4E3 14px 28px);color:var(--blue);font-size:.8rem;font-weight:700;letter-spacing:.1em}
+  .card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{font-size:1.9rem}
+  .card .meta{font-size:.9rem;opacity:.75}
+  .card .desc{margin:4px 0 0;font-size:.95rem;line-height:1.5}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+  .card .price{font-weight:700;font-size:1.05rem}
+  .card .go{font-weight:700;font-size:.92rem;color:var(--blue)}
+  .center{text-align:center;margin-top:36px}
+
+  /* ---------- Tours band ---------- */
+  .tours{background:var(--blue);color:var(--cream)}
+  .tours .wrap{display:flex;flex-direction:column;gap:22px}
+  .tours p{margin:0;max-width:32em;opacity:.9}
+
+  /* ---------- Custom planning ---------- */
+  .plan{background:var(--paper)}
+  .plan-grid{display:grid;gap:36px}
+  .price-pill{display:inline-block;margin-top:22px;background:var(--blue);color:var(--cream);border-radius:999px;padding:10px 20px;font-weight:700}
+  .incl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+  .incl li{padding-left:28px;position:relative}
+  .incl li::before{content:"";position:absolute;left:4px;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+  form{background:var(--cream);border-radius:var(--r);padding:24px 20px;display:grid;gap:16px}
+  label,.lbl{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+  .opt{font-weight:400;opacity:.65}
+  input,select,textarea{width:100%;font:inherit;font-size:16px; /* 16px stops iOS zoom */
+        color:var(--navy);background:#fff;border:1.5px solid #C8CFDD;border-radius:10px;padding:14px;min-height:52px}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(46,86,168,.18)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{margin:0;font-weight:500;font-size:.92rem}
+  .chips input{position:absolute;opacity:0;width:1px;height:1px}
+  .chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C8CFDD;background:#fff;cursor:pointer}
+  .chips input:checked+span{background:var(--blue);border-color:var(--blue);color:var(--cream)}
+  .chips input:focus-visible+span{outline:3px solid #F2C14E;outline-offset:2px}
+  .hp{position:absolute;left:-9999px}
+  .fine{font-size:.82rem;opacity:.7;margin:0}
+  .thanks{display:none;background:var(--blue);color:var(--cream);border-radius:var(--r);padding:28px 24px;text-align:center}
+  .thanks h3{font-size:2rem;margin-bottom:8px}
+  .sent .thanks{display:block}
+  .sent form{display:none}
+
+  /* ---------- Social ---------- */
+  .social{text-align:center}
+  .social .links{display:grid;gap:14px;max-width:420px;margin:30px auto 0}
+  .social a.big{display:flex;align-items:center;gap:16px;text-decoration:none;padding:18px 22px;border-radius:var(--r);text-align:left}
+  .social a.big svg{width:30px;height:30px;flex:none}
+  .social a.big strong{display:block;font-size:1.05rem}
+  .social a.big small{opacity:.8}
+  .social .tt{background:var(--blue);color:var(--cream)}
+  .social .ig{background:var(--paper);color:var(--navy);border:1.5px solid #C8CFDD}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--blue);color:var(--cream);padding:48px 0 calc(40px + env(safe-area-inset-bottom));font-size:.88rem}
+  footer .mark{width:130px;color:var(--cream);margin-bottom:22px}
+  footer p{margin:0 0 12px;max-width:44em;opacity:.85}
+  footer .disclosure{border-top:1px solid rgba(231,227,221,.25);padding-top:18px;margin-top:18px}
+
+  /* ---------- Bigger screens ---------- */
+  @media (min-width:640px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .hero .actions{flex-direction:row;max-width:none;justify-content:center}
+    .top nav .hide-sm{display:inline}
+    form{padding:32px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  }
+  @media (min-width:900px){
+    section{padding:104px 0}
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .tours .wrap{flex-direction:row;align-items:center;justify-content:space-between}
+    .plan-grid{grid-template-columns:1fr 1.1fr;align-items:start}
+    .social .links{grid-template-columns:1fr 1fr;max-width:720px}
+    .hero{padding:90px 0 110px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Logo artwork, defined once and reused (exact trace of your logo file) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 963 560"><path fill="currentColor" fill-rule="evenodd" d="M583.2 553.6C559.7 547.9 541.8 527.7 530.1 493.7C513.5 445.6 511.3 364.2 525.0 308.3C532.3 278.2 542.5 258.2 557.6 244.1C569.6 232.9 582.0 228.0 598.2 228.0C609.3 228.0 615.6 229.4 624.9 233.7C634.5 238.3 647.4 251.0 654.2 262.6C666.1 282.9 674.2 311.0 678.7 347.0C681.2 367.7 681.3 421.7 678.7 441.1C672.6 487.7 660.8 518.4 641.8 537.2C633.3 545.6 622.4 551.8 612.2 553.9C605.2 555.3 589.8 555.2 583.2 553.6ZM6.8 549.5C7.0 548.1 7.8 547.0 8.4 547.0C10.5 547.0 17.6 540.2 20.9 535.2C22.6 532.5 24.9 527.6 26.0 524.4C27.1 521.1 37.0 463.6 48.0 396.6C68.8 270.1 69.5 264.2 66.9 252.1C65.5 245.3 60.8 238.2 56.5 236.4C54.2 235.5 53.0 234.3 53.0 233.0C53.0 231.0 53.7 231.0 85.4 231.0C115.1 231.0 117.8 231.1 118.4 232.7C119.1 234.3 118.0 235.6 114.4 237.8C109.3 240.9 105.3 254.6 106.3 265.4C107.4 276.6 148.0 511.3 150.1 518.5C152.8 527.4 157.1 535.6 161.7 540.4C167.5 546.4 168.4 546.5 172.4 542.5C176.9 538.1 179.4 533.2 181.5 524.9C183.0 519.1 183.2 507.3 183.1 392.0C183.0 322.4 182.7 264.0 182.3 262.1C181.8 259.0 181.9 258.8 183.6 259.4C189.2 261.7 193.5 262.4 202.8 262.4L213.0 262.4L213.0 403.3L213.0 544.1L232.2 543.8C250.5 543.5 251.7 543.4 254.7 541.2C263.6 534.9 270.3 507.6 271.7 472.2L272.3 457.0L275.7 457.0L279.0 457.0L279.0 504.5L279.0 552.0L194.0 552.0L109.0 552.0L109.0 549.8C109.0 548.4 110.3 546.4 112.4 544.8C114.6 543.0 116.6 540.0 118.0 536.3C121.8 526.5 121.3 516.6 115.0 477.2L109.6 443.0L80.5 443.0L51.3 443.0L46.2 474.3C40.2 510.2 39.6 522.2 43.0 533.2C44.9 539.3 49.2 545.4 53.3 547.6C54.4 548.3 54.8 549.2 54.4 550.3C53.9 551.8 51.4 552.0 30.0 552.0L6.3 552.0L6.8 549.5ZM297.0 549.5C297.0 548.1 297.4 547.0 298.0 547.0C298.5 547.0 300.9 545.3 303.2 543.2C308.3 538.7 312.5 530.0 314.0 521.2C314.7 516.4 315.0 477.2 314.8 387.0C314.5 271.7 314.3 259.1 312.8 254.9L311.2 250.2L316.2 248.1C318.9 247.0 324.2 244.0 328.0 241.5L334.8 236.9L339.6 240.0C342.2 241.6 344.9 243.0 345.4 243.0C348.7 243.1 348.9 244.6 346.5 250.5C342.0 261.8 341.9 266.1 342.2 396.5C342.5 509.1 342.7 520.0 344.3 525.3C347.5 536.2 352.3 543.5 358.2 546.6C359.8 547.4 361.0 548.9 361.0 550.0C361.0 552.0 360.2 552.0 329.0 552.0L297.0 552.0L297.0 549.5ZM378.0 550.1C378.0 549.0 379.9 546.8 382.8 544.8C385.6 542.7 388.6 539.4 390.2 536.4C396.3 525.2 396.0 531.7 396.0 389.3C396.0 299.1 395.7 257.5 394.9 254.0C394.3 251.2 392.3 246.7 390.5 244.1L387.3 239.2L391.8 236.2L396.4 233.2L400.2 235.1C405.1 237.6 415.3 240.0 421.2 240.0L426.0 240.0L426.0 313.5L426.0 387.0L438.8 387.0C450.0 387.0 452.1 386.7 456.5 384.6C467.8 379.4 475.2 365.5 479.6 341.4C482.3 326.4 482.2 293.9 479.3 280.9C473.9 256.0 460.4 240.8 442.1 239.0C438.5 238.6 436.1 238.2 436.8 238.1C437.5 238.1 441.5 236.4 445.6 234.5C452.8 231.2 453.3 231.1 458.8 232.1C465.6 233.4 477.1 238.6 482.2 242.7C500.6 257.6 510.9 286.6 509.7 320.0C508.2 362.0 491.9 389.2 465.5 394.1C461.9 394.8 453.8 395.0 445.2 394.7C437.3 394.4 431.1 394.5 431.4 394.8C431.7 395.1 437.0 397.9 443.1 401.0L454.2 406.7L477.1 463.5C500.1 520.5 503.3 527.7 509.8 536.0C514.1 541.5 516.4 543.5 521.2 546.1C523.7 547.3 525.0 548.8 525.0 550.0C525.0 551.9 524.3 552.0 501.7 552.0L478.5 552.0L452.5 478.8L426.5 405.6L426.2 459.5C426.1 494.0 426.3 516.0 427.0 520.4C428.8 532.0 434.3 542.2 440.5 545.6C442.9 546.9 444.0 548.2 444.0 549.7L444.0 552.0L411.0 552.0C379.2 552.0 378.0 551.9 378.0 550.1ZM728.0 550.0C728.0 548.9 729.9 546.1 732.3 543.7C737.5 538.6 740.0 530.9 740.0 520.4C740.0 511.7 699.0 271.9 696.0 262.9C691.8 250.5 686.2 242.3 678.9 237.8C675.9 235.9 674.0 234.0 674.0 232.9C674.0 231.1 675.5 231.0 706.4 231.0C737.1 231.0 738.8 231.1 739.3 232.9C739.6 234.1 738.6 235.6 736.3 237.5C734.3 239.0 731.6 242.8 730.2 245.9C725.0 257.0 725.2 258.5 746.9 386.0C757.6 448.4 766.6 499.8 766.9 500.2C767.3 500.6 776.0 449.2 786.4 386.0C804.0 279.2 805.3 270.4 804.7 262.3C803.9 250.4 801.7 244.7 795.8 238.7C793.2 236.1 791.0 233.3 791.0 232.5C791.0 231.2 802.2 231.0 874.5 231.0L958.0 231.0L958.0 278.5L958.0 326.0L954.7 326.0L951.3 326.0L950.2 307.8C947.6 267.9 941.6 245.6 932.0 240.8C929.0 239.2 925.3 239.0 904.2 239.0L880.0 239.0L880.0 292.5L880.0 346.0L899.3 346.0C918.2 346.0 918.7 345.9 920.8 343.7C925.7 338.5 929.5 320.3 930.7 296.8L931.3 284.0L934.7 284.0L938.0 284.0L938.0 350.0L938.0 416.0L934.7 416.0L931.3 416.0L930.7 399.8C930.0 381.6 928.9 373.4 925.9 364.4C922.7 354.4 923.0 354.5 899.9 354.2L880.0 353.9L880.0 448.9L880.0 544.0L904.1 544.0C932.3 544.0 933.4 543.7 938.1 535.6C944.4 524.6 948.3 505.5 950.2 475.9L951.4 457.0L954.7 457.0L958.0 457.0L958.0 504.5L958.0 552.0L895.0 552.0L832.0 552.0L832.0 549.7C832.0 548.1 833.1 546.9 835.5 545.5C843.4 541.3 848.5 530.4 850.1 514.6C850.7 508.1 851.0 461.1 850.7 384.0C850.4 273.4 850.2 263.0 848.7 257.0C846.7 249.5 843.5 243.7 839.2 239.6L836.1 236.8L833.1 238.9C826.7 243.5 820.2 255.8 818.1 267.5C817.5 270.8 808.4 325.9 797.8 390.0C777.0 516.5 776.5 520.5 780.3 533.2C782.2 539.6 786.9 545.7 790.6 546.6C791.9 546.9 793.0 547.6 793.0 548.0C793.0 548.5 793.3 549.5 793.6 550.4C794.2 551.8 790.9 552.0 761.1 552.0C728.8 552.0 728.0 552.0 728.0 550.0ZM607.1 545.5C628.5 538.0 642.1 504.7 648.6 443.5C650.7 424.2 651.0 373.6 649.2 353.0C643.4 288.4 630.1 249.5 609.9 238.9C603.7 235.6 593.4 235.6 586.5 239.0C566.8 248.5 554.1 282.0 548.4 339.0C547.6 347.0 546.7 365.9 546.4 381.0C544.9 443.5 551.8 492.7 566.0 521.5C576.0 541.8 591.5 550.8 607.1 545.5ZM107.0 432.3C107.0 430.5 78.8 273.5 78.4 273.1C78.2 272.9 78.0 273.1 78.0 273.7C78.0 274.3 72.6 309.4 66.0 351.8C59.4 394.2 54.0 429.8 54.0 430.9C54.0 433.0 54.4 433.0 80.5 433.0C95.1 433.0 107.0 432.7 107.0 432.3ZM271.0 288.4L271.0 250.8L273.2 251.4C274.5 251.7 278.0 252.5 281.1 253.1L286.7 254.2L285.4 258.7C281.6 271.2 278.0 297.8 278.0 313.5C278.0 324.4 277.4 326.0 273.9 326.0L271.0 326.0L271.0 288.4ZM379.6 316.2C377.4 282.4 374.4 262.9 369.6 252.4C366.7 246.0 366.9 245.6 373.0 244.6C375.1 244.3 378.9 243.1 381.4 242.0L386.0 240.1L386.0 283.0L386.0 326.0L383.1 326.0L380.2 326.0L379.6 316.2ZM192.9 238.7C182.8 234.9 178.7 228.1 178.7 215.5C178.7 203.9 181.1 196.6 196.5 161.1C203.9 143.8 209.9 129.5 209.6 129.3C209.4 129.1 205.1 129.4 199.9 130.1C191.5 131.1 190.5 131.0 189.4 129.5C187.8 127.3 188.6 125.3 191.3 124.7C192.5 124.4 197.6 123.8 202.5 123.5C207.4 123.1 212.0 122.4 212.5 121.9C213.1 121.5 219.4 107.6 226.5 91.0C234.0 73.6 240.1 60.8 241.0 60.6C241.8 60.3 246.2 59.8 250.7 59.5L258.9 58.8L245.9 89.0C238.8 105.7 233.2 119.5 233.4 119.7C233.7 120.0 239.5 119.6 246.4 119.0C253.3 118.3 259.6 118.0 260.4 118.3C262.3 119.1 262.5 122.9 260.8 123.5C260.1 123.7 252.8 124.6 244.5 125.5C236.3 126.4 229.5 127.2 229.4 127.3C229.3 127.4 223.0 142.1 215.5 160.0C193.0 213.2 190.6 222.3 197.7 229.4C202.6 234.4 212.3 232.3 221.1 224.3C226.7 219.2 236.3 204.6 242.7 191.0C245.7 184.7 249.0 178.6 250.0 177.5C251.0 176.4 257.6 161.8 264.8 145.1L277.8 114.7L275.9 110.6C271.1 100.1 275.0 88.7 285.1 83.6C290.8 80.8 299.7 79.9 298.7 82.2C298.4 82.9 295.5 89.9 292.1 97.7C288.7 105.5 286.0 112.5 286.0 113.2C286.0 115.4 293.0 118.8 299.8 119.9C306.4 121.0 317.7 120.1 326.3 117.9C328.9 117.3 331.3 117.0 331.6 117.2C333.0 118.7 319.1 148.1 305.5 172.5C291.1 198.3 289.7 201.6 289.2 210.6C288.8 218.5 288.8 218.7 291.6 220.9C293.9 222.7 295.3 223.1 298.4 222.5C315.8 219.8 335.7 196.5 344.9 168.5C354.5 138.7 372.4 113.3 389.5 104.9C395.6 101.9 397.4 101.5 404.0 101.5C416.4 101.6 421.5 106.1 422.8 118.2L423.5 124.5L428.3 113.0C431.0 106.7 433.7 101.0 434.3 100.4C435.5 99.2 453.0 97.3 453.0 98.3C453.0 98.6 446.2 114.5 437.9 133.7C420.0 175.0 415.8 186.7 415.6 196.2C415.5 202.5 415.7 203.2 418.6 206.1C424.9 212.3 434.8 209.5 444.8 198.5C454.8 187.6 462.5 172.7 483.7 123.5C490.5 107.5 496.4 94.2 496.8 93.8C497.5 93.1 514.8 91.2 515.4 91.7C515.6 91.9 509.2 107.0 501.3 125.3C486.2 160.1 479.3 178.5 478.3 186.9C477.2 196.6 482.2 202.5 491.6 202.4C506.9 202.1 521.6 185.9 537.0 152.2L542.8 139.6L537.9 135.3C530.9 128.9 527.6 121.5 527.5 112.0C527.5 97.5 534.9 88.0 547.5 86.5C554.2 85.6 558.7 87.0 562.8 91.3C570.6 99.4 571.8 114.6 565.9 131.7C564.9 134.8 564.0 137.5 564.0 137.7C564.0 138.6 573.8 136.6 579.0 134.7C588.8 131.1 592.3 128.3 595.8 121.5C612.0 90.4 635.7 72.1 653.6 76.9C671.0 81.6 671.5 104.5 654.6 122.7C644.6 133.6 632.7 139.8 614.6 143.9C609.8 144.9 605.7 146.0 605.5 146.2C604.1 147.6 601.6 160.7 601.6 167.0C601.5 176.2 604.1 182.3 609.7 186.0C612.9 188.2 614.4 188.5 622.0 188.5C629.6 188.5 631.3 188.2 637.1 185.3C650.1 178.9 660.4 166.8 671.2 145.5C676.1 135.8 677.9 133.0 679.5 133.0C681.2 133.0 683.1 129.0 691.5 107.7C702.8 79.0 716.9 49.9 726.2 36.0C734.8 23.0 744.9 12.9 753.1 9.0C771.4 0.4 779.2 10.3 771.1 32.1C764.8 48.9 741.8 76.9 720.4 93.8L713.1 99.5L703.6 122.5C689.4 157.2 686.5 168.0 689.5 174.4C692.7 181.2 703.1 183.0 712.7 178.5C724.0 173.3 732.8 162.2 743.6 139.5C748.5 129.1 750.5 126.0 752.0 126.0C756.0 126.0 755.2 129.7 747.7 145.2C738.9 163.3 732.0 173.4 724.2 179.5C715.4 186.4 709.5 188.4 697.0 188.4C687.0 188.5 686.3 188.4 682.3 185.6C675.8 181.2 673.5 175.6 673.5 164.3L673.6 155.1L667.9 163.8C654.8 183.8 639.8 194.2 620.0 197.0C603.4 199.4 591.6 194.0 585.8 181.5C582.5 174.2 582.6 157.0 586.2 145.3L588.7 137.1L585.7 138.6C581.1 141.0 574.1 142.9 567.2 143.6L560.9 144.3L556.4 153.2C537.8 190.3 512.9 211.1 488.7 209.8C475.4 209.2 467.3 202.9 464.0 190.8L462.3 184.5L460.5 188.0C457.1 194.7 447.7 206.1 442.2 210.1C424.9 222.4 403.8 217.8 400.0 200.7L398.7 195.0L395.2 200.2C389.8 208.3 379.9 217.7 373.8 220.5C363.8 225.2 352.8 223.3 346.5 215.9C343.3 212.0 342.2 209.4 340.6 201.7L339.4 195.8L335.5 201.7C329.4 210.9 317.5 222.2 309.9 225.9C294.2 233.6 277.7 232.0 273.1 222.5C267.4 210.9 273.1 193.2 293.5 159.5C300.7 147.6 307.9 133.6 309.4 128.4C310.0 126.4 309.6 126.3 301.7 125.8C295.4 125.4 292.2 124.6 288.1 122.6C285.2 121.1 282.6 120.0 282.4 120.3C282.2 120.5 276.1 134.4 268.9 151.1C261.7 167.8 255.3 181.9 254.6 182.5C253.9 183.1 250.6 189.1 247.3 196.0C236.4 218.4 226.5 231.2 215.6 236.7C209.4 239.8 198.6 240.8 192.9 238.7ZM374.7 211.9C390.3 204.3 411.9 161.4 416.0 129.5C418.8 107.5 407.4 101.2 392.7 116.8C378.0 132.6 362.1 166.6 359.0 188.9C357.4 201.0 359.1 208.9 364.2 212.4C367.2 214.5 369.5 214.4 374.7 211.9ZM620.3 135.3C641.1 127.9 654.7 113.0 655.8 96.6C656.2 90.4 655.9 89.1 654.0 86.8C646.4 77.1 631.5 92.2 613.6 127.9L608.0 139.0L610.7 138.4C612.3 138.0 616.6 136.6 620.3 135.3ZM548.3 126.8C554.1 113.1 555.5 104.8 552.9 99.7C551.3 96.7 550.1 96.0 546.0 96.0C535.8 96.0 530.2 111.7 536.1 123.3C537.3 125.7 544.0 133.0 545.0 133.0C545.3 133.0 546.8 130.2 548.3 126.8ZM737.7 69.5C755.8 50.1 768.0 29.3 768.0 18.1C768.0 11.6 766.0 10.2 760.0 12.6C750.5 16.4 740.8 33.2 722.1 78.3L718.0 88.1L724.6 82.4C728.2 79.2 734.1 73.4 737.7 69.5Z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" aria-label="Travel Altrove home"><svg class="mark" viewBox="0 0 963 560" role="img" aria-label="Travel Altrove"><use href="#logo"/></svg></a>
+    <nav>
+      <a class="hide-sm" href="#itineraries">Itineraries</a>
+      <a class="btn btn-cream" data-link="etsy" href="https://www.etsy.com/shop/TravelAltrove" target="_blank" rel="noopener">Shop</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1><svg class="logo" viewBox="0 0 963 560" role="img" aria-label="Travel Altrove"><use href="#logo"/></svg></h1>
+      <p class="tag">Real itineraries from real trips.</p>
+      <p class="sub">We plan it, we go, we fine-tune it on the ground. Then we write it up day by day so you can skip the 40 open tabs.</p>
+      <div class="actions">
+        <a class="btn btn-cream" data-link="etsy" href="https://www.etsy.com/shop/TravelAltrove" target="_blank" rel="noopener">Shop itineraries on Etsy →</a>
+        <a class="btn btn-line" href="#itineraries">See our trips</a>
+      </div>
+      <p class="proof">As seen on TikTok · <a data-link="tiktok" href="https://www.tiktok.com/@travelaltrove" target="_blank" rel="noopener">@travelaltrove</a></p>
+    </div>
+  </section>
+
+  <!-- 2. ITINERARIES (cards are built from the EDIT HERE list below) -->
+  <section id="itineraries">
+    <div class="wrap">
+      <p class="eyebrow">Itineraries</p>
+      <h2>Trips we took, <em>ready for yours</em></h2>
+      <p class="lede">Instant digital downloads: day-by-day plans, where we ate, what was worth it, and what we'd skip next time.</p>
+      <div class="grid" id="listings"></div>
+      <noscript><p class="center"><a class="btn btn-blue" href="https://www.etsy.com/shop/TravelAltrove">See all itineraries on Etsy</a></p></noscript>
+      <div class="center"><a class="btn btn-blue" data-link="etsy" href="https://www.etsy.com/shop/TravelAltrove" target="_blank" rel="noopener">See all itineraries on Etsy →</a></div>
+    </div>
+  </section>
+
+  <!-- 3. SOCIAL -->
+  <section class="social" id="follow">
+    <div class="wrap">
+      <p class="eyebrow">Follow along</p>
+      <h2>Come travel <em>with us</em></h2>
+      <div class="links">
+        <a class="big tt" data-link="tiktok" href="https://www.tiktok.com/@travelaltrove" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7A4.6 4.6 0 0 1 16.6 2z"/></svg>
+          <span><strong>TikTok</strong><small>@travelaltrove · trips, tips &amp; new drops</small></span>
+        </a>
+        <a class="big ig" data-link="instagram" href="https://www.instagram.com/travelaltrove/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span><strong>Instagram</strong><small>@travelaltrove</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 4. FOOTER -->
+<footer>
+  <div class="wrap">
+    <svg class="mark" viewBox="0 0 963 560" role="img" aria-label="Travel Altrove"><use href="#logo"/></svg>
+    <p>Real itineraries from real trips.</p>
+    <!-- Affiliate disclosure: turn back on (remove these comment marks) if you add Viator or other affiliate links.
+    <p class="disclosure"><strong>Affiliate disclosure:</strong> Some links on this page are affiliate links, which means we may earn a small commission if you book or buy through them, at no extra cost to you. We only recommend tours and products we've used or would book ourselves.</p>
+    -->
+    <p>© <span id="yr">2026</span> Travel Altrove</p>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   ✏️ EDIT HERE — all links and Etsy listings live in this block.
+   Anything starting with PASTE_ is a placeholder and gets a dashed
+   "PLACEHOLDER" tag on the page until you replace it.
+   ================================================================ */
+const LINKS = {
+  etsy:      "https://www.etsy.com/shop/TravelAltrove",
+  viator:    "PASTE_YOUR_VIATOR_SHOP_AFFILIATE_LINK",   // not used right now (tours section removed)
+  tiktok:    "https://www.tiktok.com/@travelaltrove",
+  instagram: "https://www.instagram.com/travelaltrove/"
+};
+
+/* Featured itineraries. Add, remove or reorder freely (3 or 6 looks best).
+   desc  → one or two sentences shown on the card
+   url   → the Etsy listing page (copy from your browser)
+   image → a photo file uploaded next to index.html, e.g. "kyoto.jpg"
+           (landscape ~1200px wide, under 300 KB keeps the page fast) */
+const LISTINGS = [
+  { title: "Switzerland", meta: "9 days · Lucerne · Interlaken · Lauterbrunnen", price: "$5",
+    desc: "Lucerne's Chapel Bridge, the top of Jungfraujoch, alpine trains through Wengen and sunset over the Lauterbrunnen Valley. Day by day, with hotels, train tips and a packing list.",
+    url: "https://www.etsy.com/listing/4541212737/switzerland-travel-itinerary-9-day-trip", image: "switzerland.jpg" },
+  { title: "French Riviera", meta: "6 days · Nice · Monaco · Antibes · Menton", price: "$5",
+    desc: "Golden hour on the Promenade des Anglais, a night in Monte Carlo, beach clubs and a boat day with swim stops, all without a rental car. Includes train and bus tips guidebooks skip.",
+    url: "https://www.etsy.com/listing/4605323368/french-riviera-travel-itinerary-6-day", image: "french-riviera.jpg" },
+  { title: "Amalfi Coast", meta: "7 days · Sorrento · Positano · Capri · Ischia", price: "$5",
+    desc: "Built from our own honeymoon: Positano's cliffside streets, Capri's turquoise water, a sunset cruise and a pizza and limoncello class. Includes our real costs and ferry vs. train tips.",
+    url: "https://www.etsy.com/listing/4575505768/amalfi-coast-honeymoon-travel-itinerary", image: "amalfi.jpg" }
+];
+/* ===================== end of EDIT HERE ===================== */
+
+(function(){
+  const isPh = v => !v || String(v).startsWith("PASTE");
+  const tag = () => { const s=document.createElement("span"); s.className="ph"; s.textContent="Placeholder"; return s; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  // Links
+  document.querySelectorAll("[data-link]").forEach(a => {
+    const v = LINKS[a.dataset.link];
+    if (isPh(v)) { a.removeAttribute("href"); a.setAttribute("aria-disabled","true"); a.style.opacity=".85"; a.after(" ", tag()); }
+    else a.href = v;
+  });
+
+  // Listings
+  const grid = document.getElementById("listings");
+  LISTINGS.forEach(L => {
+    const url = isPh(L.url) ? LINKS.etsy : L.url;
+    const a = document.createElement("a");
+    a.className = "card"; a.href = url; a.target = "_blank"; a.rel = "noopener";
+    const img = L.image
+      ? `<div class="img"><img src="${esc(L.image)}" alt="${esc(L.title)}" loading="lazy" width="1200" height="900"></div>`
+      : `<div class="img empty"><span>TRIP PHOTO<br>PLACEHOLDER</span></div>`;
+    const t = v => isPh(v) ? `<span class="ph">${esc(String(v).replace(/^PASTE_?\s*/,"").replace(/_/g," ").toLowerCase() || "placeholder")}</span>` : esc(v);
+    a.innerHTML = `${img}<div class="body"><h3>${t(L.title)}</h3><div class="meta">${t(L.meta)}</div>${L.desc ? `<p class="desc">${esc(L.desc)}</p>` : ""}
+      <div class="row"><span class="price">${t(L.price)}</span><span class="go">View on Etsy →</span></div></div>`;
+    grid.appendChild(a);
+  });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
