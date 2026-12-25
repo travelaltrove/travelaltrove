@@ -24,7 +24,7 @@
   ================================================================
 -->
 <title>Travel Altrove · Real itineraries from real trips</title>
-<meta name="description" content="Day-by-day travel itineraries built from our own trips. Shop our itineraries on Etsy.">
+<meta name="description" content="Day-by-day travel itineraries built from our own trips. Shop our travel itineraries and trip planners on Etsy.">
 <meta name="theme-color" content="#2E56A8">
 <meta property="og:title" content="Travel Altrove · Real itineraries from real trips">
 <meta property="og:description" content="Day-by-day itineraries built from trips we actually took.">
@@ -107,6 +107,7 @@
   .card h3{font-size:1.9rem}
   .card .meta{font-size:.9rem;opacity:.75}
   .card .desc{margin:4px 0 0;font-size:.95rem;line-height:1.5}
+  .card .body > .ph{align-self:flex-start}
   .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
   .card .price{font-weight:700;font-size:1.05rem}
   .card .go{font-weight:700;font-size:.92rem;color:var(--blue)}
@@ -191,6 +192,7 @@
     <a href="#top" aria-label="Travel Altrove home"><svg class="mark" viewBox="0 0 963 560" role="img" aria-label="Travel Altrove"><use href="#logo"/></svg></a>
     <nav>
       <a class="hide-sm" href="#itineraries">Itineraries</a>
+      <a class="hide-sm" href="#planners">Planners</a>
       <a class="btn btn-cream" data-link="etsy" href="https://www.etsy.com/shop/TravelAltrove" target="_blank" rel="noopener">Shop</a>
     </nav>
   </div>
@@ -224,7 +226,18 @@
     </div>
   </section>
 
-  <!-- 3. SOCIAL -->
+  <!-- 3. PLANNERS (cards are built from the PLANNERS list in EDIT HERE) -->
+  <section id="planners">
+    <div class="wrap">
+      <p class="eyebrow">Planners</p>
+      <h2>Plan it, <em>together</em></h2>
+      <p class="lede">Digital planners we use for our own trips. Copy one into Google Sheets and plan your budget, days and packing in one place.</p>
+      <div class="grid" id="planner-listings"></div>
+      <div class="center"><a class="btn btn-blue" data-link="etsy" href="https://www.etsy.com/shop/TravelAltrove" target="_blank" rel="noopener">See all planners on Etsy →</a></div>
+    </div>
+  </section>
+
+  <!-- 4. SOCIAL -->
   <section class="social" id="follow">
     <div class="wrap">
       <p class="eyebrow">Follow along</p>
@@ -243,7 +256,7 @@
   </section>
 </main>
 
-<!-- 4. FOOTER -->
+<!-- 5. FOOTER -->
 <footer>
   <div class="wrap">
     <svg class="mark" viewBox="0 0 963 560" role="img" aria-label="Travel Altrove"><use href="#logo"/></svg>
@@ -284,6 +297,13 @@ const LISTINGS = [
     desc: "Built from our own honeymoon: Positano's cliffside streets, Capri's turquoise water, a sunset cruise and a pizza and limoncello class. Includes our real costs and ferry vs. train tips.",
     url: "https://www.etsy.com/listing/4575505768/amalfi-coast-honeymoon-travel-itinerary", image: "amalfi.jpg" }
 ];
+
+/* Planners. Same fields as the itineraries above. */
+const PLANNERS = [
+  { title: "Couples Trip Planner", meta: "Google Sheets · budget · split costs · packing", price: "$6.99",
+    desc: "Plan, budget and pack together in one shared Google Sheet. Split costs your way, track savings, map out each day and print a one-page trip card.",
+    url: "https://www.etsy.com/listing/4648038994/couples-trip-planner-google-sheets", image: "couples-trip-planner.jpg" }
+];
 /* ===================== end of EDIT HERE ===================== */
 
 (function(){
@@ -298,20 +318,26 @@ const LISTINGS = [
     else a.href = v;
   });
 
-  // Listings
-  const grid = document.getElementById("listings");
-  LISTINGS.forEach(L => {
-    const url = isPh(L.url) ? LINKS.etsy : L.url;
-    const a = document.createElement("a");
-    a.className = "card"; a.href = url; a.target = "_blank"; a.rel = "noopener";
-    const img = L.image
-      ? `<div class="img"><img src="${esc(L.image)}" alt="${esc(L.title)}" loading="lazy" width="1200" height="900"></div>`
-      : `<div class="img empty"><span>TRIP PHOTO<br>PLACEHOLDER</span></div>`;
-    const t = v => isPh(v) ? `<span class="ph">${esc(String(v).replace(/^PASTE_?\s*/,"").replace(/_/g," ").toLowerCase() || "placeholder")}</span>` : esc(v);
-    a.innerHTML = `${img}<div class="body"><h3>${t(L.title)}</h3><div class="meta">${t(L.meta)}</div>${L.desc ? `<p class="desc">${esc(L.desc)}</p>` : ""}
-      <div class="row"><span class="price">${t(L.price)}</span><span class="go">View on Etsy →</span></div></div>`;
-    grid.appendChild(a);
-  });
+  // Listing cards (itineraries and planners)
+  const renderCards = (list, id) => {
+    const grid = document.getElementById(id);
+    if (!grid) return;
+    list.forEach(L => {
+      const url = isPh(L.url) ? LINKS.etsy : L.url;
+      const a = document.createElement("a");
+      a.className = "card"; a.href = url; a.target = "_blank"; a.rel = "noopener";
+      const img = L.image
+        ? `<div class="img"><img src="${esc(L.image)}" alt="${esc(L.title)}" loading="lazy" width="1200" height="900"></div>`
+        : `<div class="img empty"><span>PHOTO<br>PLACEHOLDER</span></div>`;
+      const t = v => isPh(v) ? `<span class="ph">${esc(String(v).replace(/^PASTE_?\s*/,"").replace(/_/g," ").toLowerCase() || "placeholder")}</span>` : esc(v);
+      const linkTag = isPh(L.url) ? `<span class="ph">listing link coming</span>` : "";
+      a.innerHTML = `${img}<div class="body"><h3>${t(L.title)}</h3><div class="meta">${t(L.meta)}</div>${L.desc ? `<p class="desc">${esc(L.desc)}</p>` : ""}${linkTag}
+        <div class="row"><span class="price">${t(L.price)}</span><span class="go">View on Etsy →</span></div></div>`;
+      grid.appendChild(a);
+    });
+  };
+  renderCards(LISTINGS, "listings");
+  renderCards(PLANNERS, "planner-listings");
 
   document.getElementById("yr").textContent = new Date().getFullYear();
 })();
